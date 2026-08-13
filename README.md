@@ -4,7 +4,7 @@
 An interactive web-based tool for converting numbers between Decimal, Binary, Octal, and Hexadecimal - the four number systems most commonly used in digital electronics and VLSI design (binary for logic states, hex for compact register/memory addressing). Type into any one field and the other three update instantly.
 
 ## Live Demo
-Try it here: https://khajeenusrath007-dev.github.io/NumberConverter/
+Try it here: https://khajeenusrath007-dev.github.io/NumberBaseConv/
 (Link active once GitHub Pages is enabled on this repo)
 
 ## How It Works
