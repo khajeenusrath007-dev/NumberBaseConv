@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Number Base Converter</title>
+<style>
+    body {
+        font-family: 'Courier New', monospace;
+        background: #0d1117;
+        color: #58a6ff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px;
+    }
+    h1 {
+        color: #58a6ff;
+        border-bottom: 2px solid #58a6ff;
+        padding-bottom: 10px;
+    }
+    .converter-box {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 30px;
+        width: 400px;
+        margin-top: 20px;
+    }
+    label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        color: #8b949e;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        background: #0d1117;
+        border: 1px solid #30363d;
+        color: #58a6ff;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+    input:focus {
+        outline: none;
+        border-color: #58a6ff;
+    }
+    .error {
+        color: #f85149;
+        margin-top: 10px;
+        min-height: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Number Base Converter</h1>
+
+<div class="converter-box">
+    <label for="decimal">Decimal</label>
+    <input type="text" id="decimal" placeholder="e.g. 42">
+
+    <label for="binary">Binary</label>
+    <input type="text" id="binary" placeholder="e.g. 101010">
+
+    <label for="octal">Octal</label>
+    <input type="text" id="octal" placeholder="e.g. 52">
+
+    <label for="hex">Hexadecimal</label>
+    <input type="text" id="hex" placeholder="e.g. 2A">
+
+    <div class="error" id="error"></div>
+</div>
+
+<script>
+    const decimalInput = document.getElementById('decimal');
+    const binaryInput = document.getElementById('binary');
+    const octalInput = document.getElementById('octal');
+    const hexInput = document.getElementById('hex');
+    const errorDiv = document.getElementById('error');
+
+    function updateAll(value, base) {
+        errorDiv.textContent = '';
+        try {
+            const decimalValue = parseInt(value, base);
+            if (isNaN(decimalValue)) {
+                errorDiv.textContent = 'Invalid input for this base';
+                return;
+            }
+            if (base !== 10) decimalInput.value = decimalValue;
+            if (base !== 2) binaryInput.value = decimalValue.toString(2);
+            if (base !== 8) octalInput.value = decimalValue.toString(8);
+            if (base !== 16) hexInput.value = decimalValue.toString(16).toUpperCase();
+        } catch (e) {
+            errorDiv.textContent = 'Conversion error';
+        }
+    }
+
+    decimalInput.addEventListener('input', () => updateAll(decimalInput.value, 10));
+    binaryInput.addEventListener('input', () => updateAll(binaryInput.value, 2));
+    octalInput.addEventListener('input', () => updateAll(octalInput.value, 8));
+    hexInput.addEventListener('input', () => updateAll(hexInput.value, 16));
+</script>
+
+</body>
+</html>
